@@ -1,0 +1,49 @@
+# macOS / editor
+.DS_Store
+.vscode/
+
+# Environment files
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+backend/.venv/
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+frontend/out/
+coverage/
+*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build artifacts
+build/
+dist/
+
+# Local databases / runtime data
+*.db
+backend/data.db
+
+# Optional local backups
+*.backup
+frontend/.git.frontend-backup/
+database/~$*.xlsx

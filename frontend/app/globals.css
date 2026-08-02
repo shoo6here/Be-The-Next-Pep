@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+  Tailwind CSS v4는 tailwind.config.ts를 기본으로 읽지 않는다.
+  디자인 토큰(컬러/폰트/트래킹/그림자)은 여기 @theme 블록에서 CSS 변수로 정의하고,
+  Tailwind가 자동으로 bg-pitch-ink, text-chalk, font-display 같은 유틸리티 클래스를 생성한다.
+*/
+@theme {
+  /* 경기장 야간 조명 모티프의 베이스 컬러 */
+  --color-pitch-ink: #0e1512; /* 최상위 배경 */
+  --color-pitch-panel: #141f1a; /* 카드/패널 배경 */
+  --color-pitch-line: #22322a; /* 헤어라인 구분선 (야드라인 느낌) */
+
+  --color-turf: #2f6b4f; /* 기본 그린 (팀 아이덴티티) */
+  --color-turf-bright: #4c9a66; /* 액티브/호버 액센트 */
+  --color-turf-dim: #1d3a2a; /* 은은한 그린 배경용 */
+
+  --color-chalk: #edeae0; /* 본문/라인 텍스트 (필드 라인 백색) */
+  --color-chalk-dim: #9ba69e; /* 보조 텍스트 */
+
+  --color-flare: #e2a54d; /* 전술 취약점 경고 */
+  --color-flare-dim: #5c4726;
+
+  --color-line-blue: #4c7ea8; /* 데이터/스탯 액센트 */
+
+  --color-whistle: #c1483d; /* 위험/패배 상태 */
+  --color-whistle-dim: #4a211d;
+
+  /* 폰트 토큰 - next/font/google 로 로드된 CSS 변수를 그대로 매핑 */
+  --font-display: var(--font-oswald), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jbmono), monospace;
+
+  --tracking-wideish: 0.04em;
+
+  --shadow-panel: 0 1px 0 0 rgba(237, 234, 224, 0.06) inset;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-pitch-ink text-chalk font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-wideish;
+  }
+
+  ::selection {
+    @apply bg-turf-bright/40 text-chalk;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4c9a66;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+
+  .bg-pitch-grid {
+    background-image:
+      linear-gradient(rgba(237, 234, 224, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237, 234, 224, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .yard-divider {
+    @apply relative border-t border-pitch-line;
+  }
+  .yard-divider::before {
+    content: "";
+    @apply absolute -top-px left-0 h-px w-8 bg-turf-bright;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-sm px-3 py-2 text-sm text-chalk-dim
+           transition-colors hover:bg-turf-dim hover:text-chalk;
+  }
+  .nav-item-active {
+    @apply bg-turf-dim text-chalk border-l-2 border-turf-bright;
+  }
+
+  .tactic-panel {
+    @apply rounded-md border border-pitch-line bg-pitch-panel shadow-panel;
+  }
+
+  .flare-badge {
+    @apply inline-flex items-center gap-1.5 rounded-sm bg-flare-dim px-2 py-0.5
+           text-xs font-mono text-flare;
+  }
+
+  .tactical-range {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-pitch-line;
+  }
+  .tactical-range::-webkit-slider-thumb {
+    @apply h-4 w-4 appearance-none rounded-full bg-turf-bright;
+    box-shadow: 0 0 0 3px rgba(76, 154, 102, 0.25);
+  }
+  .tactical-range::-moz-range-thumb {
+    @apply h-4 w-4 rounded-full border-0 bg-turf-bright;
+    box-shadow: 0 0 0 3px rgba(76, 154, 102, 0.25);
+  }
+}
