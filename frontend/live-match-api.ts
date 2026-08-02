@@ -78,10 +78,11 @@ export function buildLivePlayerList(
     const player = lineup[slot.id];
     if (!player) return;
     const pos = toEnginePosition(slot.x, slot.y, isHome);
+    const jerseyNumber = player.number ?? 0;
     list.push({
       id: player.id,
       name: player.name,
-      number: player.number,
+      number: jerseyNumber,
       role: toEngineRole(player.position),
       ovr: player.overall,
       homeX: pos.x,
@@ -101,23 +102,26 @@ export function buildLivePlayerList(
 
 /** 벤치 선수는 필드 슬롯이 없으니 좌표는 의미 없는 placeholder(자기 진영 골대 근처)로 채운다. */
 export function buildLiveBenchList(bench: Player[], isHome: boolean): LivePlayerIn[] {
-  return bench.map((player) => ({
-    id: player.id,
-    name: player.name,
-    number: player.number,
-    role: toEngineRole(player.position),
-    ovr: player.overall,
-    homeX: isHome ? -50 : 50,
-    homeY: 0,
-    isGk: player.position === "GK",
-    sho: player.attributes.shooting,
-    pas: player.attributes.passing,
-    dri: player.attributes.dribbling,
-    pac: player.attributes.pace,
-    defn: player.attributes.defending,
-    phy: player.attributes.physical,
-    ref: player.attributes.shooting,
-  }));
+  return bench.map((player) => {
+    const jerseyNumber = player.number ?? 0;
+    return {
+      id: player.id,
+      name: player.name,
+      number: jerseyNumber,
+      role: toEngineRole(player.position),
+      ovr: player.overall,
+      homeX: isHome ? -50 : 50,
+      homeY: 0,
+      isGk: player.position === "GK",
+      sho: player.attributes.shooting,
+      pas: player.attributes.passing,
+      dri: player.attributes.dribbling,
+      pac: player.attributes.pace,
+      defn: player.attributes.defending,
+      phy: player.attributes.physical,
+      ref: player.attributes.shooting,
+    };
+  });
 }
 
 export async function startLiveMatch(
